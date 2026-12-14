@@ -1,0 +1,18 @@
+description: >
+  Install the Kakadu demo apps (e.g., kdu_compress, kdu_expand) and their shared libraries.
+
+parameters:
+  download-url:
+    default: "https://kakadusoftware.com/wp-content/uploads/KDU841_Demo_Apps_for_Linux-x86-64_231117.zip"
+    description: URL of the Kakadu demo apps zip file for Linux x86-64
+    type: string
+
+steps:
+  - run:
+      name: Install Kakadu
+      command: |
+        curl --fail --location "<< parameters.download-url >>" --output kakadu.zip
+        unzip -j kakadu.zip -d kakadu -x '__MACOSX/*'
+        sudo cp kakadu/*.so /usr/lib
+        sudo cp kakadu/kdu_* /usr/bin
+        rm -rf kakadu kakadu.zip

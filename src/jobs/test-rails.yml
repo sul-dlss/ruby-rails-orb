@@ -29,6 +29,24 @@ parameters:
     default: false
     description: True to install Java
     type: boolean
+  install-exiftool:
+    default: false
+    description: True to install ExifTool
+    type: boolean
+  install-libvips:
+    default: false
+    description: True to install libvips
+    type: boolean
+  install-kakadu:
+    default: false
+    description: True to install the Kakadu demo apps
+    type: boolean
+  build-assets:
+    default: false
+    description: >
+      True to build JavaScript and CSS (e.g., with jsbundling-rails / cssbundling-rails)
+      by running `bin/rails test:prepare` before the specs.
+    type: boolean
   use-codecov:
     default: true
     description: True because CodeClimate is no longer supported
@@ -66,6 +84,18 @@ steps:
         - run:
             name: Install Java
             command: sudo apt install openjdk-11-jdk
+  - when:
+      condition: << parameters.install-exiftool >>
+      steps:
+        - install-exiftool
+  - when:
+      condition: << parameters.install-libvips >>
+      steps:
+        - install-libvips
+  - when:
+      condition: << parameters.install-kakadu >>
+      steps:
+        - install-kakadu
   - unless:
       condition: << parameters.api-only >>
       steps:
@@ -77,6 +107,12 @@ steps:
   - run:
       name: Test prepare
       command: bin/rails << parameters.db-prepare-command >>
+  - when:
+      condition: << parameters.build-assets >>
+      steps:
+        - run:
+            name: Build assets
+            command: bin/rails test:prepare
   - when:
       condition: << parameters.before-test >>
       steps: << parameters.before-test >>

@@ -1,0 +1,7 @@
+description: >
+  Install the latest ExifTool from CPAN.
+
+steps:
+  - run:
+      name: Install exiftool
+      command: curl -L https://cpanmin.us | perl - --sudo Image::ExifTool

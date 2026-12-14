@@ -18,5 +18,6 @@ usage:
         - ruby-rails/test-rails:
             name: test
             install-chrome: true
+            build-assets: true
             parallelism: 2
             context: dlss
