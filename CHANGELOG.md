@@ -150,7 +150,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `install-chrome` option to `test-gem`.
 - `build-assets` option to `test-rails`, which runs `bin/rails test:prepare` to build JavaScript and CSS before the specs.
 
-## [Unreleased]
+## [5.1.1] = 2026-12-15
 
 ### Fixed
 
