@@ -25,6 +25,22 @@ parameters:
     default: "24.16.0"
     description: Node.js version to install
     type: string
+  install-chrome:
+    default: false
+    description: True to install Chrome
+    type: boolean
+  install-exiftool:
+    default: false
+    description: True to install ExifTool
+    type: boolean
+  install-libvips:
+    default: false
+    description: True to install libvips
+    type: boolean
+  install-kakadu:
+    default: false
+    description: True to install the Kakadu demo apps
+    type: boolean
   before-test:
     default: []
     description: Optional steps to run before running rspec
@@ -39,6 +55,22 @@ steps:
         - node/install:
               node-version: << parameters.node-version >>
               install-yarn: true
+  - when:
+      condition: << parameters.install-chrome >>
+      steps:
+        - browser-tools/install_chrome
+  - when:
+      condition: << parameters.install-exiftool >>
+      steps:
+        - install-exiftool
+  - when:
+      condition: << parameters.install-libvips >>
+      steps:
+        - install-libvips
+  - when:
+      condition: << parameters.install-kakadu >>
+      steps:
+        - install-kakadu
   - run:
       name: Install rspec_junit_formatter
       command: bundle add rspec_junit_formatter

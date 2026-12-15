@@ -141,3 +141,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Updated to Ruby 4.0.7
+
+## [5.1.0] = 2026-12-15
+
+### Added
+
+- `install-exiftool`, `install-libvips`, and `install-kakadu` commands, with matching options on `test-gem` and `test-rails`.
+- `install-chrome` option to `test-gem`.
+- `build-assets` option to `test-rails`, which runs `bin/rails test:prepare` to build JavaScript and CSS before the specs.
