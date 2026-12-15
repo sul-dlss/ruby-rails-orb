@@ -142,7 +142,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Updated to Ruby 4.0.7
 
-## [Unreleased]
+## [5.1.0] = 2026-12-15
 
 ### Added
 
