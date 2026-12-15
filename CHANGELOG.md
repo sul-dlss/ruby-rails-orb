@@ -149,3 +149,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `install-exiftool`, `install-libvips`, and `install-kakadu` commands, with matching options on `test-gem` and `test-rails`.
 - `install-chrome` option to `test-gem`.
 - `build-assets` option to `test-rails`, which runs `bin/rails test:prepare` to build JavaScript and CSS before the specs.
+
+## [Unreleased]
+
+### Fixed
+
+- `build-assets` runs `bin/rails spec:prepare` in place of `bin/rails test:prepare`, which doesn't exist in apps that don't load `rails/test_unit/railtie`.

@@ -45,7 +45,7 @@ parameters:
     default: false
     description: >
       True to build JavaScript and CSS (e.g., with jsbundling-rails / cssbundling-rails)
-      by running `bin/rails test:prepare` before the specs.
+      by running `bin/rails spec:prepare` before the specs.
     type: boolean
   use-codecov:
     default: true
@@ -112,7 +112,7 @@ steps:
       steps:
         - run:
             name: Build assets
-            command: bin/rails test:prepare
+            command: bin/rails spec:prepare
   - when:
       condition: << parameters.before-test >>
       steps: << parameters.before-test >>
