@@ -155,3 +155,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - `build-assets` runs `bin/rails spec:prepare` in place of `bin/rails test:prepare`, which doesn't exist in apps that don't load `rails/test_unit/railtie`.
+
+## [5.2.0] = 2026-12-16
+
+### Changed
+
+- **Breaking for `herblint` users:** `herblint` lints templates with the Herb linter (`@herb-tools/linter`) and then runs `herb analyze`, in place of `herb analyze` alone. Repositories using it must pin `@herb-tools/linter` exactly in package.json (matching their `herb` gem) and commit a yarn.lock; see the README.
+- `herblint` warns when the `herb` gem and `@herb-tools/linter` versions differ.
+
+### Added
+
+- `path` and `node-version` options to `herblint`.
