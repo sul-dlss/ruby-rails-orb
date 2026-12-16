@@ -15,6 +15,36 @@ This includes:
 * CodeCov token added as a CircleCI project environment variable as `CODECOV_TOKEN`, if using CodeCov.
 * Docker username and password added to a CircleCI context as `DOCKER_USER` and `DOCKER_PASS`.
 
+### herblint
+
+The `herblint` job runs the [Herb linter](https://herb-tools.dev/projects/linter) and then `herb analyze` over `app` (override with `path`). A repository using it needs:
+
+* The `herb` gem in its Gemfile and a `bin/herb` binstub.
+* `@herb-tools/linter` in package.json `devDependencies`, pinned to exactly the `herb` gem's version (e.g., `"0.11.3"`), and a committed yarn.lock. Herb releases the gem and the linter together; the job warns when they differ.
+* A `.herb.yml`. Start from this baseline:
+
+  ```yaml
+  # Herb configuration: https://herb-tools.dev/configuration
+  # Pinning the version keeps a herb upgrade from enabling new rules until this is bumped.
+  version: 0.11.3
+
+  framework: actionview
+
+  linter:
+    enabled: true
+    rules:
+      # Flags rendering ViewComponent instances held in variables, which herb can't tell from models.
+      actionview-no-implicit-partial:
+        enabled: false
+
+  formatter:
+    enabled: false
+  ```
+
+* A `bin/rake herb` task (or similar) that runs the same commands, so local linting matches CI: `yarn herb-lint app --no-timing` and `bin/herb analyze app --no-timing`.
+
+To upgrade, bump the `herb` gem and `@herb-tools/linter` together, then run `yarn herb-lint --upgrade`, which updates `version` in `.herb.yml` and turns off any newly introduced rule the code would fail.
+
 ## Development
 
 ### Requirements

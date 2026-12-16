@@ -1,5 +1,8 @@
 description: >
-  Perform herb linting.
+  Lint ERB templates with the Herb linter (`@herb-tools/linter`), then check that they parse
+  with `herb analyze`. The repository must pin `@herb-tools/linter` exactly in package.json
+  (matching its `herb` gem), commit a yarn.lock, and configure the linter in `.herb.yml`.
+  See the README for the full list.
 
 executor: << parameters.executor >>
 
@@ -8,10 +11,40 @@ parameters:
     default: ruby
     description: Executor to use for this job, defaults to ruby executor
     type: executor
+  path:
+    default: app
+    description: Directory of templates to lint and analyze
+    type: string
+  node-version:
+    default: "24.16.0"
+    description: Node.js version to install
+    type: string
 
 steps:
   - checkout
   - ruby/install-deps
+  - node/install:
+      node-version: << parameters.node-version >>
+      install-yarn: true
+  - node/install-packages:
+      pkg-manager: yarn
   - run:
-      name: Lint herbs
-      command: bin/herb analyze app --no-timing
+      name: Check Herb gem and linter versions
+      command: |
+        gem_version=$(bundle exec ruby -e 'print Gem.loaded_specs.fetch("herb").version') ||
+          { echo "ERROR: herblint needs the herb gem in the Gemfile."; exit 1; }
+        linter_version=$(node -p 'require("./node_modules/@herb-tools/linter/package.json").version') ||
+          { echo "ERROR: herblint needs @herb-tools/linter in package.json devDependencies."; exit 1; }
+        if [ "$gem_version" != "$linter_version" ]; then
+          echo "WARNING: the herb gem is ${gem_version} but @herb-tools/linter is ${linter_version}."
+          echo "Pin @herb-tools/linter to ${gem_version} in package.json, then run 'yarn herb-lint --upgrade'."
+        else
+          echo "herb gem and @herb-tools/linter are both ${gem_version}."
+        fi
+  - run:
+      name: Lint ERB templates
+      command: ./node_modules/.bin/herb-lint << parameters.path >> --no-timing
+  - run:
+      name: Analyze ERB templates
+      command: bin/herb analyze << parameters.path >> --no-timing
+      when: always
